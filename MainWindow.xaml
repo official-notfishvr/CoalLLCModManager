@@ -1,0 +1,81 @@
+<Window
+    x:Class="CoalLLCModManager.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="Coal LLC Mod Manager"
+    Width="980"
+    Height="560"
+    MinWidth="920"
+    MinHeight="520"
+    Background="{DynamicResource WindowBackgroundBrush}"
+    Foreground="{DynamicResource EditorForegroundBrush}"
+    AllowDrop="True"
+    DragOver="Window_OnDragOver"
+    Drop="Window_OnDrop"
+    mc:Ignorable="d"
+>
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="8" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="8" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="8" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <TextBlock Grid.Row="0" FontSize="18" FontWeight="SemiBold" Text="Coal LLC Mod Manager" />
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="28" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Margin="0,0,0,6" Style="{StaticResource CaptionTextStyle}" Text="Coal LLC Folder Path" />
+                <TextBox x:Name="GameRootPathTextBox" Height="26" IsReadOnly="True" Style="{StaticResource PathBoxStyle}" />
+            </StackPanel>
+            <Button Grid.Column="1" Width="26" Height="26" Margin="6,24,0,0" VerticalAlignment="Top" Click="BrowseGameRootButton_OnClick" Style="{StaticResource DialogButtonStyle}" Content=".." />
+        </Grid>
+        <WrapPanel Grid.Row="4" Margin="0,0,0,8">
+            <Button Width="120" Margin="0,0,8,0" Click="InstallLoaderButton_OnClick" Style="{StaticResource DialogButtonStyle}" Content="Install Loader" />
+            <Button Width="120" Margin="0,0,8,0" Click="InstallSelectedCatalogModButton_OnClick" Style="{StaticResource DialogButtonStyle}" Content="Install Selected" />
+            <Button Width="120" Margin="0,0,8,0" Click="ImportModsButton_OnClick" Style="{StaticResource DialogButtonStyle}" Content="Import ZIP" />
+            <Button Width="120" Click="RefreshButton_OnClick" Style="{StaticResource DialogButtonStyle}" Content="Refresh" />
+        </WrapPanel>
+        <Grid Grid.Row="4" Margin="0,42,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="8" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <DockPanel Grid.Row="0">
+                <TextBox x:Name="SearchTextBox" Width="280" TextChanged="SearchTextBox_OnTextChanged" Style="{StaticResource FindTextBoxStyle}" />
+                <ComboBox x:Name="FilterComboBox" Width="170" Margin="8,0,0,0" SelectionChanged="FilterComboBox_OnSelectionChanged">
+                    <ComboBoxItem IsSelected="True" Content="All Mods" />
+                    <ComboBoxItem Content="Catalog Mods" />
+                    <ComboBoxItem Content="Installed Mods" />
+                    <ComboBoxItem Content="Active Mods" />
+                    <ComboBoxItem Content="Disabled Mods" />
+                </ComboBox>
+            </DockPanel>
+            <Border Grid.Row="2" Style="{StaticResource FlatPanelStyle}">
+                <ListView x:Name="ModsListView" Style="{StaticResource ModListViewStyle}" SelectionMode="Single">
+                    <ListView.View>
+                        <GridView AllowsColumnReorder="False">
+                            <GridViewColumn Width="260" Header="Name" DisplayMemberBinding="{Binding Name}" />
+                            <GridViewColumn Width="140" Header="Author" DisplayMemberBinding="{Binding Author}" />
+                            <GridViewColumn Width="100" Header="Version" DisplayMemberBinding="{Binding Version}" />
+                            <GridViewColumn Width="120" Header="Status" DisplayMemberBinding="{Binding Status}" />
+                            <GridViewColumn Width="210" Header="Details" DisplayMemberBinding="{Binding Description}" />
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+            </Border>
+        </Grid>
+        <Border Grid.Row="6" Padding="12,8" Background="{DynamicResource StatusBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8">
+            <TextBlock x:Name="StatusTextBlock" Style="{StaticResource StatusTextStyle}" Text="Ready." />
+        </Border>
+    </Grid>
+</Window>
